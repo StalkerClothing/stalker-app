@@ -1,0 +1,74 @@
+[
+  {
+    "id": "comment-taino-1",
+    "postId": "post-taino",
+    "author": "Stalker Clothing",
+    "handle": "@stalker_clothing_and_desing",
+    "body": "Gracias por apoyar la preventa. Envío desde el 2 de enero de 2027 y entrega estimada en febrero.",
+    "likes": 18,
+    "createdAt": "2026-12-18T06:22:05.000Z"
+  },
+  {
+    "id": "comment-taino-2",
+    "postId": "post-taino",
+    "author": "Familia Stalker",
+    "handle": "@familiastalker",
+    "body": "Esa cara taína dorada con borde rojo se ve dura.",
+    "likes": 11,
+    "createdAt": "2026-12-18T06:10:05.000Z"
+  },
+  {
+    "id": "comment-taino-3",
+    "postId": "post-taino",
+    "author": "Boricua Flow",
+    "handle": "@boricuaflow",
+    "body": "¿La 2XL viene en negro?",
+    "likes": 4,
+    "createdAt": "2026-12-18T05:54:05.000Z"
+  },
+  {
+    "id": "comment-collection-1",
+    "postId": "post-collection",
+    "author": "Stalker Clothing",
+    "handle": "@stalker_clothing_and_desing",
+    "body": "Cada modelo nuevo de Taíno Collection se anunciará aquí primero.",
+    "likes": 9,
+    "createdAt": "2026-12-18T05:22:05.000Z"
+  },
+  {
+    "id": "comment-collection-2",
+    "postId": "post-collection",
+    "author": "Familia Stalker",
+    "handle": "@familiastalker",
+    "body": "Esperando el próximo lanzamiento.",
+    "likes": 6,
+    "createdAt": "2026-12-18T05:38:05.000Z"
+  },
+  {
+    "id": "comment-goat-1",
+    "postId": "post-goat",
+    "author": "Heartless Goat",
+    "handle": "@heartlessgoat",
+    "body": "Próximo lanzamiento en preparación.",
+    "likes": 7,
+    "createdAt": "2026-12-18T03:22:05.000Z"
+  },
+  {
+    "id": "comment-goat-2",
+    "postId": "post-goat",
+    "author": "Street Flow",
+    "handle": "@streetflow",
+    "body": "Ese logo promete.",
+    "likes": 3,
+    "createdAt": "2026-12-18T04:22:05.000Z"
+  },
+  {
+    "id": "comment-keepmo-1",
+    "postId": "post-keepmo",
+    "author": "SJ KeepMo",
+    "handle": "@sjkeepmo",
+    "body": "KeepMoving the world one step at a time.",
+    "likes": 5,
+    "createdAt": "2026-12-17T06:22:05.000Z"
+  }
+]

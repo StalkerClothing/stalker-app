@@ -1,0 +1,115 @@
+[
+  {
+    "brand": "Stalker Clothing",
+    "collection": "Taíno Collection",
+    "colors": [
+      "Negro",
+      "Blanco",
+      "Azul marino",
+      "Gris carbón",
+      "Crema",
+      "Verde olivo"
+    ],
+    "currency": "USD",
+    "description": "Camisa oversized 100% algodón 230 gsm con logo Taíno en relieve al frente y TAÍNO con coquí en la espalda.",
+    "featured": true,
+    "id": "camisa-taino",
+    "images": [
+      "/assets/camisa-taino-frente.jpg",
+      "/assets/camisa-taino-espalda.jpg"
+    ],
+    "inventory": 0,
+    "launchLabel": "Preventa · Entrega estimada febrero 2027",
+    "name": "Camisa Taíno",
+    "price": 30,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "status": "preorder",
+    "variantStock": {
+      "Negro|2XL": 1,
+      "Blanco|2XL": 1,
+      "Gris carbón|2XL": 1,
+      "Azul marino|2XL": 0,
+      "Crema|2XL": 0,
+      "Verde olivo|2XL": 0
+    },
+    "inventoryNote": "2XL: solo 1 unidad en negro, 1 en blanco y 1 en gris carbón. Sin 2XL en azul marino, crema ni verde olivo. Cantidades del resto de colores/tallas pendientes de confirmar con Annie Zhang."
+  },
+  {
+    "brand": "Stalker Clothing",
+    "collection": "Próximos lanzamientos",
+    "colors": [],
+    "currency": "USD",
+    "description": "Espacio preparado para los próximos modelos de la colección Taíno.",
+    "featured": true,
+    "id": "taino-collection-drop",
+    "images": [
+      "/assets/taino-collection.jpg"
+    ],
+    "inventory": 0,
+    "launchLabel": "Próximo lanzamiento",
+    "name": "Taíno Collection",
+    "price": null,
+    "sizes": [],
+    "status": "coming_soon"
+  },
+  {
+    "brand": "Heartless Goat",
+    "collection": "Próximos lanzamientos",
+    "colors": [],
+    "currency": "USD",
+    "description": "Sección preparada para los modelos de Heartless Goat.",
+    "featured": false,
+    "id": "heartless-goat-drop",
+    "images": [
+      "/assets/heartless-goat.jpg"
+    ],
+    "inventory": 0,
+    "launchLabel": "Próximo lanzamiento",
+    "name": "Heartless Goat",
+    "price": null,
+    "sizes": [],
+    "status": "coming_soon"
+  },
+  {
+    "brand": "SJ KeepMo",
+    "collection": "Próximos lanzamientos",
+    "colors": [],
+    "currency": "USD",
+    "description": "Sección preparada para los modelos de SJ KeepMo.",
+    "featured": false,
+    "id": "sj-keepmo-drop",
+    "images": [
+      "/assets/skeepmo.jpg"
+    ],
+    "inventory": 0,
+    "launchLabel": "Próximo lanzamiento",
+    "name": "SJ KeepMo",
+    "price": null,
+    "sizes": [],
+    "status": "coming_soon"
+  },
+  {
+    "brand": "STAY",
+    "collection": "Próximos lanzamientos",
+    "colors": [],
+    "currency": "USD",
+    "description": "Sección preparada para los modelos de STAY.",
+    "featured": false,
+    "id": "stay-drop",
+    "images": [
+      "/assets/stay.jpg"
+    ],
+    "inventory": 0,
+    "launchLabel": "Próximo lanzamiento",
+    "name": "STAY",
+    "price": null,
+    "sizes": [],
+    "status": "coming_soon"
+  }
+]

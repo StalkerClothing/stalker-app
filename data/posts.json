@@ -1,0 +1,46 @@
+[
+  {
+    "id": "post-taino",
+    "account": "Stalker Clothing",
+    "handle": "@stalker_clothing_and_desing",
+    "image": "/assets/camisa-taino-frente.jpg",
+    "caption": "Camisa Taíno en preventa. Identidad, historia y flow humilde. Entrega estimada febrero 2027.",
+    "likes": 128,
+    "comments": 3,
+    "productId": "camisa-taino",
+    "createdAt": "2026-12-12T20:21:37.000Z"
+  },
+  {
+    "id": "post-collection",
+    "account": "Stalker Clothing",
+    "handle": "@stalker_clothing_and_desing",
+    "image": "/assets/taino-collection.jpg",
+    "caption": "Taíno Collection sigue creciendo. Cada modelo nuevo se anunciará aquí primero.",
+    "likes": 96,
+    "comments": 2,
+    "productId": "taino-collection",
+    "createdAt": "2026-12-12T18:21:37.000Z"
+  },
+  {
+    "id": "post-goat",
+    "account": "Heartless Goat",
+    "handle": "@heartlessgoat",
+    "image": "/assets/heartless-goat.jpg",
+    "caption": "Heartless Goat está preparando su próximo lanzamiento.",
+    "likes": 74,
+    "comments": 2,
+    "productId": "heartless-goat",
+    "createdAt": "2026-12-12T15:21:37.000Z"
+  },
+  {
+    "id": "post-keepmo",
+    "account": "SJ KeepMo",
+    "handle": "@sjkeepmo",
+    "image": "/assets/skeepmo.jpg",
+    "caption": "KeepMoving the world one step at a time.",
+    "likes": 61,
+    "comments": 1,
+    "productId": "sj-keepmo",
+    "createdAt": "2026-12-11T20:21:37.000Z"
+  }
+]
