@@ -4,6 +4,11 @@
 
 create extension if not exists pgcrypto;
 
+-- Permitir el estado de preventa en productos
+alter table public.products drop constraint if exists products_status_check;
+alter table public.products add constraint products_status_check
+  check (status in ('coming_soon', 'preorder', 'active', 'sold_out', 'archived', 'draft'));
+
 -- Columnas que la app necesita en tablas existentes
 alter table public.profiles add column if not exists display_name text;
 alter table public.profiles add column if not exists handle text;
