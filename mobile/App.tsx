@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Image, Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Image, Linking, Modal, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { supabase } from './lib/supabase';
 
 type ProductStatus = 'preorder' | 'available' | 'coming_soon' | 'sold_out';
@@ -92,6 +92,12 @@ export default function App() {
   const [likedComments, setLikedComments] = useState<Record<string, boolean>>({});
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [supabaseStatus, setSupabaseStatus] = useState<'local' | 'conectando' | 'conectado' | 'error'>('local');
+  const [sessionUser, setSessionUser] = useState<{ id: string; email: string; displayName: string } | null>(null);
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
 
   const brands = useMemo(() => ['Todas', ...Array.from(new Set(products.map((p) => p.brand)))], [products]);
 
@@ -195,6 +201,75 @@ export default function App() {
     })();
     return () => { cancelled = true; };
   }, []);
+  useEffect(() => {
+    if (!supabase) return;
+    const applySession = (session: any) => {
+      const user = session?.user;
+      setSessionUser(user ? {
+        id: user.id,
+        email: user.email || '',
+        displayName: user.user_metadata?.display_name || (user.email || '').split('@')[0] || 'Familia Stalker',
+      } : null);
+    };
+    supabase.auth.getSession().then(({ data }) => applySession(data.session));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => applySession(session));
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  async function signUp() {
+    if (!supabase) { Alert.alert('Sin conexión', 'Supabase no está configurado en esta versión.'); return; }
+    if (!authEmail.trim() || authPassword.length < 6) { Alert.alert('Revisa tus datos', 'Escribe tu correo y una contraseña de al menos 6 caracteres.'); return; }
+    setAuthBusy(true);
+    const { data, error } = await supabase.auth.signUp({
+      email: authEmail.trim(),
+      password: authPassword,
+      options: { data: { display_name: authName.trim() || authEmail.trim().split('@')[0] } },
+    });
+    setAuthBusy(false);
+    setAuthPassword('');
+    if (error) { Alert.alert('No se pudo crear la cuenta', error.message); return; }
+    if (!data.session) Alert.alert('Cuenta creada', 'Te enviamos un correo de confirmación. Confírmalo y luego inicia sesión aquí en Perfil.');
+    else Alert.alert('¡Bienvenido a la familia!', 'Tu cuenta STALKER ya está activa.');
+  }
+
+  async function signIn() {
+    if (!supabase) { Alert.alert('Sin conexión', 'Supabase no está configurado en esta versión.'); return; }
+    if (!authEmail.trim() || !authPassword) { Alert.alert('Faltan datos', 'Escribe tu correo y tu contraseña.'); return; }
+    setAuthBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({ email: authEmail.trim(), password: authPassword });
+    setAuthBusy(false);
+    setAuthPassword('');
+    if (error) Alert.alert('No pudiste entrar', 'Revisa tu correo y contraseña. Si acabas de crear la cuenta, confirma primero el correo que te enviamos.');
+    else Alert.alert('¡Qué bueno verte!', 'Ya iniciaste sesión en STALKER.');
+  }
+
+  async function signOut() {
+    if (!supabase) return;
+    await supabase.auth.signOut();
+    Alert.alert('Sesión cerrada', 'Saliste de tu cuenta. Vuelve cuando quieras, familia.');
+  }
+
+  async function startCheckout() {
+    if (!cart.length) return;
+    if (!sessionUser) {
+      setCartOpen(false);
+      setActiveTab('profile');
+      Alert.alert('Inicia sesión primero', 'Crea tu cuenta o inicia sesión en Perfil pa\' poder pagar de forma segura.');
+      return;
+    }
+    if (!supabase) { Alert.alert('Sin conexión', 'Supabase no está configurado en esta versión.'); return; }
+    setCheckoutBusy(true);
+    const { data, error } = await supabase.functions.invoke('create-checkout', {
+      body: { items: cart.map((item) => ({ slug: item.productId, color: item.color, size: item.size, quantity: item.quantity })) },
+    });
+    setCheckoutBusy(false);
+    if (!error && data?.url) {
+      await Linking.openURL(data.url);
+      return;
+    }
+    Alert.alert('Pago en activación', 'Tu cuenta y tu carrito ya están listos. El pago real se activa cuando se conecten las llaves de Stripe de STALKER; todavía no se te cobró nada.');
+  }
+
   const visibleProducts = products.filter((p) => (brand === 'Todas' || p.brand === brand) && `${p.name} ${p.brand} ${p.collection}`.toLowerCase().includes(query.trim().toLowerCase()));
   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -272,14 +347,31 @@ export default function App() {
     setCommentDraft('');
   }
 
-  function publishComment() {
+  async function publishComment() {
     if (!commentsPost || !commentDraft.trim()) return;
+    const body = commentDraft.trim();
+    const isSupabasePost = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(commentsPost.id);
+    let commentId = `comment-${Date.now()}`;
+    if (isSupabasePost && sessionUser && supabase) {
+      const { data, error } = await supabase
+        .from('post_comments')
+        .insert({ post_id: commentsPost.id, user_id: sessionUser.id, body })
+        .select('id')
+        .single();
+      if (error) {
+        Alert.alert('No se pudo publicar', 'Tu comentario no se guardó en Supabase. Revisa tu conexión e inténtalo otra vez.');
+        return;
+      }
+      if (data?.id) commentId = data.id;
+    } else if (isSupabasePost && !sessionUser) {
+      Alert.alert('Inicia sesión pa\' comentar', 'Crea tu cuenta o inicia sesión en Perfil pa\' que tu comentario se guarde pa\' toda la familia. Por ahora se queda solo en tu teléfono.');
+    }
     const comment: PostComment = {
-      id: `comment-${Date.now()}`,
+      id: commentId,
       postId: commentsPost.id,
-      author: 'John D. Colon',
-      handle: '@stalker_clothing_and_desing',
-      body: commentDraft.trim(),
+      author: sessionUser?.displayName || 'Familia Stalker',
+      handle: sessionUser ? `@${sessionUser.email.split('@')[0]}` : '@familiastalker',
+      body,
       likes: 0,
       time: 'Ahora',
       mine: true,
@@ -470,6 +562,22 @@ export default function App() {
               <View style={styles.profileStat}><Text style={styles.profileNumber}>{posts.length}</Text><Text style={styles.postHandle}>Publicaciones</Text></View>
               <View style={styles.profileStat}><Text style={styles.profileNumber}>{brands.length - 1}</Text><Text style={styles.postHandle}>Marcas</Text></View>
             </View>
+            <Text style={styles.label}>Tu cuenta STALKER</Text>
+            {sessionUser ? (
+              <>
+                <Text style={styles.description}>Hola, {sessionUser.displayName}. Sesión activa con {sessionUser.email}.</Text>
+                <Pressable style={styles.secondaryButton} onPress={signOut}><Text style={styles.secondaryButtonText}>Cerrar sesión</Text></Pressable>
+              </>
+            ) : (
+              <>
+                <Text style={styles.description}>Crea tu cuenta pa' comentar, guardar tus lanzamientos y pagar de forma segura.</Text>
+                <TextInput value={authName} onChangeText={setAuthName} style={[styles.input, { marginTop: 14 }]} placeholder="Tu nombre" placeholderTextColor="#777" autoCapitalize="words" />
+                <TextInput value={authEmail} onChangeText={setAuthEmail} style={[styles.input, { marginTop: 10 }]} placeholder="Tu correo" placeholderTextColor="#777" autoCapitalize="none" keyboardType="email-address" />
+                <TextInput value={authPassword} onChangeText={setAuthPassword} style={[styles.input, { marginTop: 10 }]} placeholder="Tu contraseña" placeholderTextColor="#777" secureTextEntry />
+                <Pressable disabled={authBusy} style={[styles.primaryButton, authBusy && styles.disabledButton]} onPress={signIn}><Text style={styles.primaryButtonText}>{authBusy ? 'Un momento...' : 'Iniciar sesión'}</Text></Pressable>
+                <Pressable disabled={authBusy} style={[styles.secondaryButton, authBusy && styles.disabledButton]} onPress={signUp}><Text style={styles.secondaryButtonText}>Crear cuenta nueva</Text></Pressable>
+              </>
+            )}
             <Pressable style={styles.primaryButton} onPress={() => setAdminOpen(true)}><Text style={styles.primaryButtonText}>Añadir modelo</Text></Pressable>
             <Pressable style={styles.secondaryButton} onPress={() => setCreatePostOpen(true)}><Text style={styles.secondaryButtonText}>Crear publicación</Text></Pressable>
             <Text style={styles.label}>Publicaciones de tus marcas</Text>
@@ -619,8 +727,8 @@ export default function App() {
             ))}
             <View style={styles.totalRow}><Text style={styles.cardTitle}>Subtotal</Text><Text style={styles.detailPrice}>${cartTotal.toFixed(2)}</Text></View>
             <Text style={styles.description}>Tax y envío se calculan en el checkout seguro.</Text>
-            <Pressable disabled={!cart.length} style={[styles.primaryButton, !cart.length && styles.disabledButton]} onPress={() => Alert.alert('Checkout en preparación', 'El próximo paso técnico es conectar Stripe, Apple Pay y Google Pay con tu cuenta comercial.')}>
-              <Text style={styles.primaryButtonText}>Pagar de forma segura</Text>
+            <Pressable disabled={!cart.length || checkoutBusy} style={[styles.primaryButton, (!cart.length || checkoutBusy) && styles.disabledButton]} onPress={startCheckout}>
+              <Text style={styles.primaryButtonText}>{checkoutBusy ? 'Preparando pago seguro...' : 'Pagar de forma segura'}</Text>
             </Pressable>
           </ScrollView>
         </SafeAreaView>
