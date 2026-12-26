@@ -28,7 +28,7 @@ El esquema que teníamos guardado (`docs/schema.sql`) era de antes de Supabase:
 
 - Perfiles ligados a Supabase Auth, con un solo admin: tú.
 - Tus 4 marcas ya sembradas: Stalker Clothing, Heartless Goat, SJ KeepMo y STAY.
-- La **Camisa Taíno en preventa**: $30 más tax, S a XL en los 6 colores, y tu regla de 2XL metida en la base — solo 1 en negro, 1 en blanco y 1 en gris carbón; sin 2XL en azul marino, crema ni verde olivo.
+- La **Camisa Taíno en preventa**: $40 más tax, S a XL en los 6 colores, y tu regla de 2XL metida en la base — solo 1 en negro, 1 en blanco y 1 en gris carbón; sin 2XL en azul marino, crema ni verde olivo.
 - Feed completo: posts, likes, comentarios con respuesta y like, seguir marcas y guardadas, con conteo vivo de comentarios.
 - Órdenes privadas: cada cliente ve solo las suyas. Crear órdenes queda pa' cuando conectemos el checkout seguro con Stripe.
 - Seguridad por filas en todo: el público lee catálogo y feed; cada usuario escribe solo lo suyo; solo tú, como admin, escribes marcas, modelos e inventario.

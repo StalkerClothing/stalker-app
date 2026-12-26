@@ -364,8 +364,8 @@ on conflict (brand_id, slug) do nothing;
 
 insert into public.products (brand_id, collection_id, name, slug, description, base_price_cents, currency, status, preorder_delivery_estimate)
 select b.id, c.id, 'Camisa Taíno', 'camisa-taino',
-  'Camisa oversized 100% algodón 230 gsm con logo Taíno en relieve al frente y TAÍNO con coquí en la espalda. Preventa: $30 más tax, envío desde el 2 de enero de 2027, entrega estimada en febrero de 2027.',
-  3000, 'USD', 'preorder', 'febrero de 2027'
+  'Camisa oversized 100% algodón 230 gsm con logo Taíno en relieve al frente y TAÍNO con coquí en la espalda. Preventa: $40 más tax, envío desde el 2 de enero de 2027, entrega estimada en febrero de 2027.',
+  4000, 'USD', 'preorder', 'febrero de 2027'
 from public.brands b
 join public.collections c on c.brand_id = b.id and c.slug = 'taino-collection'
 where b.slug = 'stalker-clothing'
@@ -373,7 +373,7 @@ on conflict (slug) do nothing;
 
 -- Variantes: S a XL en los 6 colores (preventa). 2XL solo 1 en negro, blanco y gris carbón.
 insert into public.product_variants (product_id, color, size, price_cents, inventory, allow_preorder)
-select p.id, v.color, v.size, 3000, v.inventory, true
+select p.id, v.color, v.size, 4000, v.inventory, true
 from public.products p
 cross join (values
   ('Negro','S',0),('Negro','M',0),('Negro','L',0),('Negro','XL',0),('Negro','2XL',1),
